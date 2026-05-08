@@ -1,0 +1,35 @@
+<h2>How should the commit history be displayed?</h2>
+<p class="subtitle">The <code>history</code> command should be readable and informative.</p>
+
+<div class="options">
+  <div class="option" data-choice="detailed" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Detailed (Git-style)</h3>
+      <p>Shows hash, author, date, and full message with spacing.</p>
+      <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-content" style="font-family: monospace; font-size: 0.9em;">
+          <span style="color: #ca9; font-weight: bold;">commit b3f7a2...</span><br>
+          Author: Anonymous<br>
+          Date: Mon May 4 19:45:12 2026<br><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;feat: implement commit command<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="one-line" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Concise (One-line)</h3>
+      <p>Compact view showing short hash and message on a single line.</p>
+       <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-content" style="font-family: monospace; font-size: 0.9em;">
+          <span style="color: #ca9; font-weight: bold;">b3f7a2</span> feat: implement commit command<br>
+          <span style="color: #ca9; font-weight: bold;">a1c2b3</span> feat: implement add command<br>
+          <span style="color: #ca9; font-weight: bold;">9e8d7f</span> Initial commit
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

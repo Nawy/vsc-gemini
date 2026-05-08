@@ -1,0 +1,50 @@
+<h2>How should files be selected for a commit?</h2>
+<p class="subtitle">Git uses a staging area (git add), but gitg could be simpler.</p>
+
+<div class="options">
+  <div class="option" data-choice="explicit" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Explicit Tracking (Git-style)</h3>
+      <p>Users must use <code>gitg add &lt;file&gt;</code> to stage changes before committing. Offers maximum control.</p>
+      <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-nav">File A (Modified) | File B (New)</div>
+        <div class="mock-content">
+          <code>$ gitg add File A</code><br>
+          <code>$ gitg commit "Message"</code><br>
+          <span style="color: green;">✔ Committed File A only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="implicit" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Implicit Tracking (Auto-snapshot)</h3>
+      <p>Automatically snapshots all changes in the directory. Fast and simple for solo projects.</p>
+       <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-nav">File A (Modified) | File B (New)</div>
+        <div class="mock-content">
+          <code>$ gitg commit "Message"</code><br>
+          <span style="color: green;">✔ Committed File A and File B</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="arguments" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Argument-based</h3>
+      <p>Pass file paths directly to the commit command. No staging area needed.</p>
+       <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-nav">File A (Modified) | File B (New)</div>
+        <div class="mock-content">
+          <code>$ gitg commit File A "Message"</code><br>
+          <span style="color: green;">✔ Committed File A only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

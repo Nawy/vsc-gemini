@@ -1,0 +1,48 @@
+<h2>How should the <code>revert</code> command behave?</h2>
+<p class="subtitle">The design requires two modes. How should the user switch between them?</p>
+
+<div class="options">
+  <div class="option" data-choice="automatic" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Automatic Detection</h3>
+      <p>If a commit ID is provided, roll back to that state. If no ID is provided, discard current local changes (reset to HEAD).</p>
+      <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-content">
+          <code>$ gitg revert</code><br>
+          <span style="color: #ca9;">⚠ Discarding all local changes...</span><br>
+          <code>$ gitg revert b3f7a2</code><br>
+          <span style="color: #ca9;">⚠ Rolling back project to b3f7a2...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="explicit-flags" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Explicit Flags</h3>
+      <p>Use flags to specify the mode for clarity and safety.</p>
+       <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-content">
+          <code>$ gitg revert --hard</code> (Discard local changes)<br>
+          <code>$ gitg revert --to b3f7a2</code> (Roll back to ID)<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="distinct-commands" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Distinct Commands</h3>
+      <p>Separate the safety-critical "rollback" from the common "discard changes".</p>
+       <div class="mockup" style="margin-top: 10px;">
+        <div class="mock-content">
+          <code>$ gitg restore</code> (Discard local changes)<br>
+          <code>$ gitg revert b3f7a2</code> (Roll back history)<br>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<h2>What information should <code>gitg status</code> display?</h2>
+<p class="subtitle">A clear status report helps users understand their pending changes.</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="staged" onclick="toggleSelect(this)">
+    <div class="letter">1</div>
+    <div class="content">
+      <h3>Changes Staged for Commit</h3>
+      <p>Compares the <b>Index</b> to the <b>Last Commit</b> (HEAD).</p>
+      <div class="mockup" style="margin-top: 10px; color: green;">
+        Changes to be committed:<br>
+        &nbsp;&nbsp;modified: file1.txt<br>
+        &nbsp;&nbsp;new file: file2.txt
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="unstaged" onclick="toggleSelect(this)">
+    <div class="letter">2</div>
+    <div class="content">
+      <h3>Changes Not Staged for Commit</h3>
+      <p>Compares the <b>Working Directory</b> to the <b>Index</b>.</p>
+       <div class="mockup" style="margin-top: 10px; color: #ca9;">
+        Changes not staged for commit:<br>
+        &nbsp;&nbsp;modified: file3.txt
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="untracked" onclick="toggleSelect(this)">
+    <div class="letter">3</div>
+    <div class="content">
+      <h3>Untracked Files</h3>
+      <p>Files in the directory that are not in the Index or Last Commit.</p>
+       <div class="mockup" style="margin-top: 10px; color: #f66;">
+        Untracked files:<br>
+        &nbsp;&nbsp;new_draft.md
+      </div>
+    </div>
+  </div>
+</div>
